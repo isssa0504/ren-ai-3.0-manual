@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIツール活用マニュアル | 会社員のための副業ガイド</title>
+    <meta name="description" content="ChatGPT、Gemini、ClaudeなどのAIツールを活用して、副業で収入を得るための実践的なマニュアル。">
+    <style>
+        /* ========== Reset & Base ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-base-bg: #FFFFFF;
+            --color-base-text: #0f172a;
+            --color-accent: #1e3a8a;
+            --color-accent-hover: #1e40af;
+            --color-accent-purple: #6b21a8;
+            --color-light-bg: #f8fafc;
+            --color-border: #e2e8f0;
+            --color-gray: #64748b;
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 3rem;
+            --spacing-xl: 4rem;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+            color: var(--color-base-text);
+            background-color: var(--color-base-bg);
+            line-height: 1.8;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ========== Typography ========== */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        h1 {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: var(--spacing-md);
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 3.5vw, 2rem);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 3px solid transparent;
+            border-image: linear-gradient(90deg, #1e3a8a 0%, #3b82f6 100%) 1;
+        }
+
+        h3 {
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+        }
+
+        p {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* ========== Layout ========== */
+        .page-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-md);
+        }
+
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* ========== Hamburger Menu ========== */
+        .menu-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .menu-toggle:hover {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            transform: scale(1.05);
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        .toc-menu {
+            position: fixed;
+            top: 0;
+            right: -320px;
+            width: 300px;
+            height: 100vh;
+            background-color: white;
+            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            transition: right 0.3s ease;
+            overflow-y: auto;
+            padding: 80px 30px 30px;
+        }
+
+        .toc-menu.active {
+            right: 0;
+        }
+
+        .toc-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .toc-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .toc-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-base-text);
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .toc-link {
+            display: block;
+            color: var(--color-base-text);
+            text-decoration: none;
+            font-size: 1rem;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .toc-link:hover {
+            background-color: var(--color-light-bg);
+            border-left-color: var(--color-accent);
+        }
+
+        .toc-link.active {
+            background-color: #dcfce7;
+            color: var(--color-accent);
+            font-weight: 600;
+            border-left-color: var(--color-accent);
+        }
+
+        /* Parent menu item with arrow */
+        .toc-parent {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .toc-parent .arrow {
+            font-size: 0.75rem;
+            transition: transform 0.3s ease;
+        }
+
+        .toc-item-parent.expanded .arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Submenu styles */
+        .toc-sublist {
+            list-style: none;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .toc-item-parent.expanded .toc-sublist {
+            max-height: 200px;
+        }
+
+        .toc-subitem {
+            margin-bottom: 0.25rem;
+        }
+
+        .toc-child {
+            padding-left: 2rem;
+            font-size: 0.9375rem;
+            color: var(--color-gray);
+        }
+
+        .toc-child:hover {
+            background-color: var(--color-light-bg);
+            color: var(--color-accent);
+        }
+
+        .toc-child.active {
+            background-color: #dcfce7;
+            color: var(--color-accent);
+        }
+
+        /* ========== Fixed LINE CTA Button ========== */
+        .fixed-line-cta {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 9999;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 8px 30px rgba(30, 58, 138, 0.5);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 15px;
+            cursor: pointer;
+            text-align: center;
+            line-height: 1.3;
+            overflow: hidden;
+        }
+
+        .fixed-line-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 33.33%;
+            background-color: #ffff00;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .fixed-line-cta:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.7);
+        }
+
+        .fixed-line-cta .badge {
+            color: #000000;
+            font-size: 0.875rem;
+            font-weight: 700;
+            position: absolute;
+            top: 15px;
+            z-index: 1;
+        }
+
+        .fixed-line-cta .text {
+            font-size: 0.9375rem;
+            line-height: 1.2;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -20%);
+            z-index: 1;
+            font-weight: 700;
+        }
+
+        .fixed-line-cta .arrow {
+            font-size: 1.375rem;
+            animation: slideRight 1.5s ease-in-out infinite;
+            position: absolute;
+            bottom: 12px;
+            z-index: 1;
+        }
+
+        .fixed-line-cta .arrow::before {
+            content: '⟶';
+            font-size: 1.75rem;
+        }
+
+        @keyframes slideRight {
+            0%, 100% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(5px);
+            }
+        }
+
+        /* ========== Header ========== */
+        .page-header {
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-lg) var(--spacing-md);
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            color: white;
+        }
+
+        .page-title {
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            margin-bottom: var(--spacing-sm);
+            color: white;
+        }
+
+        .page-subtitle {
+            font-size: 1.125rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.7;
+        }
+
+        /* ========== Section ========== */
+        section {
+            margin-bottom: var(--spacing-xl);
+            scroll-margin-top: var(--spacing-md);
+        }
+
+        .section-intro {
+            font-size: 1.0625rem;
+            color: var(--color-gray);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.9;
+        }
+
+        /* ========== Content Box ========== */
+        .content-box {
+            background-color: var(--color-light-bg);
+            border-left: 4px solid var(--color-accent);
+            padding: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+            border-radius: 6px;
+        }
+
+        .content-box-title {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--color-base-text);
+        }
+
+        /* ========== List Styles ========== */
+        .problem-list,
+        .solution-list {
+            list-style: none;
+            margin: var(--spacing-md) 0;
+        }
+
+        .problem-list li,
+        .solution-list li {
+            position: relative;
+            padding-left: 1.75rem;
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.8;
+        }
+
+        .problem-list li:before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        .solution-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: 700;
+        }
+
+        /* ========== Step Cards ========== */
+        .step-cards {
+            display: grid;
+            gap: var(--spacing-md);
+            margin: var(--spacing-md) 0;
+        }
+
+        .step-card {
+            background-color: white;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: var(--spacing-md);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .step-number {
+            background-color: var(--color-accent);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+        }
+
+        .step-description {
+            color: var(--color-gray);
+            line-height: 1.8;
+        }
+
+        /* ========== Profile ========== */
+        .profile-box {
+            background-color: white;
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            margin: var(--spacing-md) 0;
+        }
+
+        .profile-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .profile-text {
+            color: var(--color-gray);
+            line-height: 1.9;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* ========== FAQ ========== */
+        .faq-list {
+            margin: var(--spacing-md) 0;
+        }
+
+        .faq-item {
+            background-color: white;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .faq-question {
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--color-base-text);
+        }
+
+        .faq-answer {
+            color: var(--color-gray);
+            line-height: 1.8;
+        }
+
+        /* ========== CTA Section ========== */
+        .cta-section {
+            background-color: var(--color-light-bg);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .cta-title {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .cta-description {
+            color: var(--color-gray);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.0625rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+        }
+
+        /* ========== Responsive ========== */
+        @media (max-width: 768px) {
+            .page-wrapper {
+                padding: var(--spacing-sm);
+            }
+
+            section {
+                margin-bottom: var(--spacing-lg);
+            }
+
+            .menu-toggle {
+                top: 15px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+            }
+
+            .toc-menu {
+                width: 280px;
+                right: -300px;
+            }
+
+            .fixed-line-cta {
+                bottom: 15px;
+                left: 15px;
+                width: 110px;
+                height: 110px;
+                font-size: 0.875rem;
+            }
+
+            .fixed-line-cta .text {
+                font-size: 0.8125rem;
+            }
+
+            .fixed-line-cta:hover {
+                transform: scale(1.1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed LINE CTA Button -->
+    <a href="#line" class="fixed-line-cta">
+        <span class="badge">無料</span>
+        <span class="text">LINEで<br>受け取る</span>
+        <span class="arrow"></span>
+    </a>
+
+    <!-- Hamburger Menu Button -->
+    <button class="menu-toggle" id="menuToggle" aria-label="メニュー">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Menu Overlay -->
+    <div class="toc-overlay" id="menuOverlay"></div>
+
+    <!-- Navigation Menu -->
+    <nav class="toc-menu" id="tocMenu">
+        <div class="toc-title">目次</div>
+        <ul class="toc-list">
+            <li class="toc-item"><a href="#home" class="toc-link">HOME</a></li>
+            <li class="toc-item"><a href="#ai-tools" class="toc-link">AIツール入門</a></li>
+            <li class="toc-item"><a href="#chatgpt" class="toc-link">ChatGPT</a></li>
+            <li class="toc-item"><a href="#gemini" class="toc-link">Gemini</a></li>
+            <li class="toc-item"><a href="#claude" class="toc-link">Claude</a></li>
+            <li class="toc-item"><a href="#efficiency" class="toc-link">時短・仕事効率</a></li>
+            <li class="toc-item toc-item-parent">
+                <a href="#side-job" class="toc-link toc-parent">稼げるAI副業 <span class="arrow">▼</span></a>
+                <ul class="toc-sublist">
+                    <li class="toc-subitem"><a href="#ai-writing" class="toc-link toc-child">AI×ライティング</a></li>
+                    <li class="toc-subitem"><a href="#ai-sns" class="toc-link toc-child">AI×SNS</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="page-wrapper">
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <header class="page-header">
+                <h1 class="page-title">AIツール活用マニュアル</h1>
+                <p class="page-subtitle">ChatGPT、Gemini、Claudeを使いこなして、仕事を効率化し、副業で収入を得る。AIツール初心者から実践まで、段階的に学べる完全ガイドです。</p>
+            </header>
+
+            <!-- HOME -->
+            <section id="home">
+                <h2>HOME</h2>
+                <p class="section-intro">
+                    このサイトは、AIを活用して仕事を効率化し、副業で収入を得たい会社員のための実践的なガイドです。ChatGPT、Gemini、Claudeなどの主要AIツールの使い方から、ライティングやSNS運用での活用方法まで、具体的なノウハウを解説します。
+                </p>
+                <div class="content-box">
+                    <p class="content-box-title">このサイトで学べること</p>
+                    <p>AI初心者でも理解できる基礎知識から、実際に収入を得るための実践テクニックまで、段階的に学べる構成になっています。まずは目次から興味のある項目を選んで読み進めてください。</p>
+                </div>
+            </section>
+
+            <!-- AIツール入門 -->
+            <section id="ai-tools">
+                <h2>AIツール入門</h2>
+                <p class="section-intro">
+                    AIツールを使ったことがない方でも安心して始められるよう、基本的な概念から丁寧に解説します。
+                </p>
+
+                <h3>AIツールとは？</h3>
+                <p>AIツールとは、人工知能を活用して文章の生成、翻訳、要約、プログラミング、画像生成などを行えるサービスです。近年、ChatGPT、Gemini、Claudeなどが登場し、誰でも簡単に高度なAI機能を使えるようになりました。</p>
+
+                <h3>AIツールでできること</h3>
+                <ul class="solution-list">
+                    <li>文章の作成・編集・要約</li>
+                    <li>アイデア出しやブレインストーミング</li>
+                    <li>翻訳や多言語対応</li>
+                    <li>データ分析やグラフ作成</li>
+                    <li>プログラミングコードの生成</li>
+                    <li>画像の生成・編集</li>
+                </ul>
+
+                <div class="content-box">
+                    <p class="content-box-title">初心者が最初に使うべきAIツール</p>
+                    <p>まずはChatGPTから始めるのがおすすめです。無料版でも十分な機能があり、操作も簡単です。慣れてきたらGeminiやClaudeも試してみて、自分に合ったツールを見つけましょう。</p>
+                </div>
+            </section>
+
+            <!-- ChatGPT -->
+            <section id="chatgpt">
+                <h2>ChatGPT</h2>
+                <p class="section-intro">
+                    OpenAIが開発したChatGPTは、最も有名で利用者の多いAIチャットツールです。文章生成、質問応答、アイデア出しなど幅広い用途に対応しています。
+                </p>
+
+                <h3>ChatGPTの特徴</h3>
+                <ul class="solution-list">
+                    <li>自然な会話形式でやり取りできる</li>
+                    <li>幅広い知識を持ち、多様な質問に答えられる</li>
+                    <li>無料版でも十分実用的</li>
+                    <li>有料版（ChatGPT Plus）では最新モデルや画像生成も可能</li>
+                </ul>
+
+                <h3>ChatGPTの使い方（基本）</h3>
+                <div class="step-cards">
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title">アカウント作成</h3>
+                        </div>
+                        <p class="step-description">
+                            OpenAIの公式サイト（chat.openai.com）にアクセスし、メールアドレスまたはGoogleアカウントで無料登録します。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title">質問を入力</h3>
+                        </div>
+                        <p class="step-description">
+                            画面下部のテキストボックスに質問や指示を入力します。「○○について教えて」「○○のアイデアを10個出して」など、自然な日本語で大丈夫です。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title">回答を確認・追加質問</h3>
+                        </div>
+                        <p class="step-description">
+                            AIが回答を生成します。内容が不十分な場合は「もっと詳しく」「具体例を教えて」など追加質問ができます。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <p class="content-box-title">効果的なプロンプト（指示文）のコツ</p>
+                    <p>具体的に指示を出すことが重要です。「ブログ記事を書いて」ではなく「30代女性向けの美容ブログ記事を、1500文字程度で、親しみやすい口調で書いて」のように、対象者、文字数、トーンを明確にすると良い結果が得られます。</p>
+                </div>
+            </section>
+
+            <!-- Gemini -->
+            <section id="gemini">
+                <h2>Gemini</h2>
+                <p class="section-intro">
+                    Googleが開発したGeminiは、Googleの検索技術と統合されており、最新情報へのアクセスが強みです。
+                </p>
+
+                <h3>Geminiの特徴</h3>
+                <ul class="solution-list">
+                    <li>Googleアカウントがあればすぐに使える</li>
+                    <li>最新のWeb情報を参照できる</li>
+                    <li>Google Workspace（Gmail、Docs、Sheetsなど）と連携可能</li>
+                    <li>画像認識・生成機能も搭載</li>
+                </ul>
+
+                <h3>GeminiとChatGPTの違い</h3>
+                <p>最大の違いは情報の鮮度です。ChatGPTは学習データの時点までの情報しか持ちませんが、Geminiはリアルタイムで最新情報を検索できます。また、Googleのサービスとの連携が強力なため、仕事で使う場合はGeminiが便利なケースも多くあります。</p>
+
+                <div class="content-box">
+                    <p class="content-box-title">Geminiが特に得意なこと</p>
+                    <p>最新ニュースの要約、トレンド情報の調査、Google Docsでの文章作成支援、Gmailの下書き作成など、Googleエコシステム内での作業に最適です。</p>
+                </div>
+            </section>
+
+            <!-- Claude -->
+            <section id="claude">
+                <h2>Claude</h2>
+                <p class="section-intro">
+                    Anthropic社が開発したClaudeは、長文の処理能力と正確性に優れたAIツールです。ビジネス文書の作成や複雑な質問への回答に強みがあります。
+                </p>
+
+                <h3>Claudeの特徴</h3>
+                <ul class="solution-list">
+                    <li>長文の読み込み・分析が得意</li>
+                    <li>正確で論理的な回答を生成</li>
+                    <li>ビジネス文書やレポート作成に適している</li>
+                    <li>倫理的な配慮が組み込まれている</li>
+                </ul>
+
+                <h3>Claudeの活用シーン</h3>
+                <p>契約書やレポートの要約、長文記事の執筆、複雑なデータ分析など、精度が求められる業務に向いています。また、PDFファイルをアップロードして内容を分析させることもできます。</p>
+
+                <div class="content-box">
+                    <p class="content-box-title">3つのAIツールの使い分け</p>
+                    <p><strong>ChatGPT：</strong>汎用性が高く、アイデア出しや雑談に。<strong>Gemini：</strong>最新情報の調査やGoogle連携作業に。<strong>Claude：</strong>長文処理やビジネス文書作成に。用途に応じて使い分けるのがおすすめです。</p>
+                </div>
+            </section>
+
+            <!-- 時短・仕事効率 -->
+            <section id="efficiency">
+                <h2>時短・仕事効率</h2>
+                <p class="section-intro">
+                    AIツールを活用すれば、日常業務を劇的に効率化できます。ここでは具体的な時短テクニックを紹介します。
+                </p>
+
+                <h3>メール作成の時短</h3>
+                <p>「お客様へのお詫びメールを丁寧な口調で作成して」「会議の日程調整メールを書いて」など、AIに指示するだけで数秒でメール文が完成します。そのまま使うのではなく、ベースとして活用し、必要に応じて修正するのがコツです。</p>
+
+                <h3>資料作成の効率化</h3>
+                <ul class="solution-list">
+                    <li>プレゼン資料の構成案を作成させる</li>
+                    <li>グラフや表のデータをまとめさせる</li>
+                    <li>専門用語の説明文を生成させる</li>
+                    <li>箇条書きから文章を膨らませる</li>
+                </ul>
+
+                <h3>情報収集の時短</h3>
+                <p>複数のWebサイトを読む代わりに、「○○について最新動向を500文字で要約して」とAIに指示すれば、短時間で全体像を把握できます。Geminiは特にこの用途に向いています。</p>
+
+                <div class="content-box">
+                    <p class="content-box-title">1日30分の時短で月15時間を生み出す</p>
+                    <p>メール作成で10分、資料作成で15分、情報収集で5分を毎日短縮できれば、月に約15時間の余裕が生まれます。この時間を副業に充てることで、月数万円の収入につながります。</p>
+                </div>
+            </section>
+
+            <!-- AI副業 -->
+            <section id="side-job">
+                <h2>AI副業</h2>
+                <p class="section-intro">
+                    AIツールを使えば、未経験からでも副業を始めやすくなりました。ここではAIを活用した副業の具体例を紹介します。
+                </p>
+
+                <h3>AIを使った副業の種類</h3>
+                <div class="step-cards">
+                    <div class="step-card">
+                        <h4>AIライティング</h4>
+                        <p class="step-description">
+                            ブログ記事、商品説明文、SNS投稿などをAIで下書きし、人間が編集・仕上げを行います。クラウドソーシングで1記事2,000〜5,000円の案件が多数あります。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <h4>AI画像生成</h4>
+                        <p class="step-description">
+                            MidjourneyやDALL-Eなどで画像を生成し、SNS用素材やブログのアイキャッチ画像として販売します。ココナラなどで1件500〜3,000円で受注可能です。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <h4>AIコンサルティング</h4>
+                        <p class="step-description">
+                            中小企業や個人事業主に対して、AIツールの導入支援や業務効率化のアドバイスを行います。1時間5,000〜10,000円の相談料が一般的です。
+                        </p>
+                    </div>
+                </div>
+
+                <h3>AI副業で稼ぐための3ステップ</h3>
+                <ul class="solution-list">
+                    <li><strong>STEP1：</strong>AIツールを使いこなす（1〜2週間の練習）</li>
+                    <li><strong>STEP2：</strong>クラウドソーシングで小さな案件を受注（単価1,000〜2,000円）</li>
+                    <li><strong>STEP3：</strong>実績を積んで単価を上げる（3ヶ月で月3〜5万円を目指す）</li>
+                </ul>
+
+                <div class="content-box">
+                    <p class="content-box-title">重要な注意点</p>
+                    <p>AIが生成した文章をそのまま納品するのはNGです。必ず人間が確認・編集し、品質を保証する必要があります。AIはあくまで「効率化ツール」として活用しましょう。</p>
+                </div>
+            </section>
+
+            <!-- AI×ライティング -->
+            <section id="ai-writing">
+                <h2>AI×ライティング</h2>
+                <p class="section-intro">
+                    AIを活用したライティングは、副業の中でも特に始めやすく、需要も高い分野です。具体的なテクニックを紹介します。
+                </p>
+
+                <h3>AIライティングの基本フロー</h3>
+                <div class="step-cards">
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title">構成案の作成</h3>
+                        </div>
+                        <p class="step-description">
+                            「○○についての記事の見出しを5つ作って」とAIに指示し、記事の骨組みを作ります。クライアントの要望に合わせて調整します。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title">本文の下書き</h3>
+                        </div>
+                        <p class="step-description">
+                            各見出しごとに「○○について300文字で説明して」と指示し、本文を生成させます。一気に全部書かせるより、セクションごとに生成する方が質が高くなります。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title">人間による編集</h3>
+                        </div>
+                        <p class="step-description">
+                            AIが生成した文章を読みやすく整え、事実確認を行い、オリジナリティを加えます。この編集作業が最も重要です。
+                        </p>
+                    </div>
+                </div>
+
+                <h3>高品質な記事を書くコツ</h3>
+                <ul class="solution-list">
+                    <li>複数のAIツールを使って比較する</li>
+                    <li>具体例や数字を追加して説得力を高める</li>
+                    <li>自分の経験や意見を盛り込む</li>
+                    <li>読者が知りたいことを先回りして書く</li>
+                </ul>
+
+                <div class="content-box">
+                    <p class="content-box-title">AIライティングで月3万円稼ぐ現実的なプラン</p>
+                    <p>1記事2,000円の案件を月15件受注すれば、月3万円になります。1記事あたり1〜2時間で完成させられれば、週5〜6時間の作業で達成可能です。</p>
+                </div>
+            </section>
+
+            <!-- AI×SNS -->
+            <section id="ai-sns">
+                <h2>AI×SNS</h2>
+                <p class="section-intro">
+                    AIを使えば、SNSの投稿作成や運用戦略の立案が効率化できます。個人のSNS運用はもちろん、企業のSNS運用代行という副業にも活用できます。
+                </p>
+
+                <h3>AIでできるSNS運用サポート</h3>
+                <ul class="solution-list">
+                    <li>投稿文の下書き作成</li>
+                    <li>ハッシュタグの提案</li>
+                    <li>投稿スケジュールの最適化</li>
+                    <li>コメント返信の下書き</li>
+                    <li>トレンド分析とコンテンツアイデア出し</li>
+                </ul>
+
+                <h3>AIを使ったInstagram投稿の作り方</h3>
+                <div class="step-cards">
+                    <div class="step-card">
+                        <h4>投稿文の生成</h4>
+                        <p class="step-description">
+                            「カフェの新作ケーキを紹介するInstagram投稿を、絵文字を使って親しみやすく書いて」のように指示します。100〜150文字程度に調整しましょう。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <h4>ハッシュタグの提案</h4>
+                        <p class="step-description">
+                            「上記の投稿に適したハッシュタグを20個提案して」と追加で指示すれば、関連性の高いハッシュタグが得られます。
+                        </p>
+                    </div>
+                </div>
+
+                <h3>SNS運用代行の副業について</h3>
+                <p>飲食店や美容サロンなどの小規模事業者は、SNS運用に時間を割けないことが多く、代行ニーズがあります。月額1〜3万円で週2〜3回の投稿代行を請け負えば、複数クライアントで月10万円以上の収入も可能です。</p>
+
+                <div class="content-box">
+                    <p class="content-box-title">SNS運用代行を始めるステップ</p>
+                    <p>まずは自分のアカウントでAIを使った投稿を練習し、実績を作ります。その後、知人の店舗や地元企業に無料〜低価格で提案し、実績を積み上げていくのが現実的なルートです。</p>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <h3 class="cta-title">副業診断会のご案内</h3>
+                <p class="cta-description">
+                    このマニュアルを読んでも、まだ「自分に合う副業が分からない」という方は、無料の副業診断会にご参加ください。<br>
+                    30分ほどの対話を通じて、あなたに合った副業の選択肢を一緒に整理します。
+                </p>
+                <a href="#line" class="cta-button">LINEで無料診断に申し込む</a>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Hamburger menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const tocMenu = document.getElementById('tocMenu');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const tocLinks = document.querySelectorAll('.toc-link');
+
+        // Open/Close menu
+        function toggleMenu() {
+            menuToggle.classList.toggle('active');
+            tocMenu.classList.toggle('active');
+            menuOverlay.classList.toggle('active');
+        }
+
+        // Close menu
+        function closeMenu() {
+            menuToggle.classList.remove('active');
+            tocMenu.classList.remove('active');
+            menuOverlay.classList.remove('active');
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+
+        // Close menu when clicking a link (except parent)
+        tocLinks.forEach(link => {
+            if (!link.classList.contains('toc-parent')) {
+                link.addEventListener('click', () => {
+                    closeMenu();
+                });
+            }
+        });
+
+        // Accordion menu for parent items
+        const parentItems = document.querySelectorAll('.toc-item-parent');
+        parentItems.forEach(item => {
+            const parentLink = item.querySelector('.toc-parent');
+            parentLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                item.classList.toggle('expanded');
+            });
+        });
+
+        // Set active link on scroll
+        const sections = document.querySelectorAll('section[id]');
+
+        function setActiveLink() {
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (window.scrollY >= sectionTop - 100) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            tocLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                    
+                    // Auto-expand parent if child is active
+                    if (link.classList.contains('toc-child')) {
+                        const parentItem = link.closest('.toc-item-parent');
+                        if (parentItem) {
+                            parentItem.classList.add('expanded');
+                        }
+                    }
+                }
+            });
+        }
+
+        window.addEventListener('scroll', setActiveLink);
+        setActiveLink(); // Initial call
+    </script>
+</body>
+</html>
