@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AIツール活用マニュアル | 会社員のための副業ガイド</title>
-    <meta name="description" content="ChatGPT、Gemini、ClaudeなどのAIツールを活用して、副業で収入を得るための実践的なマニュアル。">
+    <title>AI活用マニュアル | 会社員のための副業ガイド</title>
+    <meta name="description" content="ChatGPT、Gemini、ClaudeなどのAIを活用して、副業で収入を得るための実践的なマニュアル。">
     <style>
         /* ========== Reset & Base ========== */
         * {
@@ -553,12 +553,58 @@
 
         /* ========== Responsive ========== */
         @media (max-width: 768px) {
+            :root {
+                --spacing-md: 1.5rem;
+                --spacing-lg: 2rem;
+                --spacing-xl: 2.5rem;
+            }
+
+            body {
+                font-size: 15px;
+                line-height: 1.9;
+            }
+
             .page-wrapper {
                 padding: var(--spacing-sm);
             }
 
+            .main-content {
+                max-width: 100%;
+            }
+
             section {
                 margin-bottom: var(--spacing-lg);
+            }
+
+            h1 {
+                font-size: clamp(1.5rem, 5vw, 2rem);
+                line-height: 1.5;
+            }
+
+            h2 {
+                font-size: clamp(1.25rem, 4vw, 1.75rem);
+                line-height: 1.5;
+            }
+
+            h3 {
+                font-size: clamp(1.1rem, 3vw, 1.3rem);
+                line-height: 1.5;
+            }
+
+            h4 {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+
+            p {
+                margin-bottom: 1rem;
+                line-height: 1.9;
+                word-break: break-word;
+            }
+
+            .section-intro {
+                font-size: 1rem;
+                line-height: 2;
             }
 
             .menu-toggle {
@@ -588,6 +634,290 @@
             .fixed-line-cta:hover {
                 transform: scale(1.1);
             }
+
+            .page-header {
+                padding: var(--spacing-lg) var(--spacing-sm);
+                margin-bottom: var(--spacing-lg);
+            }
+
+            .page-title {
+                font-size: clamp(1.5rem, 5vw, 2.25rem);
+                margin-bottom: var(--spacing-sm);
+                line-height: 1.5;
+            }
+
+            .page-subtitle {
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+
+            .step-cards {
+                gap: var(--spacing-sm);
+            }
+
+            .step-card {
+                padding: var(--spacing-sm);
+            }
+
+            .step-number {
+                width: 35px;
+                height: 35px;
+                font-size: 0.875rem;
+            }
+
+            .step-title {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+
+            .step-description {
+                font-size: 0.9375rem;
+                line-height: 1.8;
+            }
+
+            .content-box {
+                padding: var(--spacing-sm);
+                margin: var(--spacing-sm) 0;
+            }
+
+            .content-box-title {
+                line-height: 1.6;
+            }
+
+            .problem-list,
+            .solution-list {
+                margin: var(--spacing-sm) 0;
+            }
+
+            .problem-list li,
+            .solution-list li {
+                padding-left: 1.5rem;
+                margin-bottom: 0.75rem;
+                font-size: 0.9375rem;
+                line-height: 1.8;
+                word-break: break-word;
+            }
+
+            .cta-button {
+                padding: 0.875rem 2rem;
+                font-size: 1rem;
+                width: 90%;
+                display: block;
+                margin: 0 auto;
+            }
+
+            /* 実績セクション */
+            div[style*="display: flex"] {
+                flex-direction: column !important;
+            }
+
+            /* プロフィール画像 */
+            img[style*="width: 120px"] {
+                width: 100px !important;
+                height: 100px !important;
+            }
+
+            .toc-list {
+                font-size: 0.9375rem;
+            }
+
+            .toc-link {
+                padding: 0.625rem 0.75rem;
+                font-size: 0.9375rem;
+                line-height: 1.6;
+            }
+
+            .toc-child {
+                padding-left: 1.5rem;
+                font-size: 0.875rem;
+                line-height: 1.6;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --spacing-sm: 0.75rem;
+                --spacing-md: 1.25rem;
+                --spacing-lg: 1.5rem;
+                --spacing-xl: 2rem;
+            }
+
+            body {
+                font-size: 14px;
+                line-height: 2;
+            }
+
+            .page-wrapper {
+                padding: 0.75rem;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: var(--spacing-sm);
+                line-height: 1.5;
+            }
+
+            h2 {
+                font-size: 1.25rem;
+                margin-bottom: var(--spacing-sm);
+                line-height: 1.5;
+            }
+
+            h3 {
+                font-size: 1.1rem;
+                margin-bottom: 0.5rem;
+                line-height: 1.5;
+            }
+
+            h4 {
+                font-size: 0.95rem;
+                margin-bottom: 0.5rem;
+                line-height: 1.5;
+            }
+
+            p {
+                margin-bottom: 1.2rem;
+                line-height: 2;
+                word-break: break-word;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+
+            .page-header {
+                padding: var(--spacing-md) var(--spacing-sm);
+                margin-bottom: var(--spacing-md);
+                border-radius: 8px;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+                line-height: 1.5;
+            }
+
+            .page-subtitle {
+                font-size: 0.95rem;
+                line-height: 1.8;
+            }
+
+            .section-intro {
+                font-size: 0.95rem;
+                line-height: 2;
+            }
+
+            .menu-toggle {
+                width: 40px;
+                height: 40px;
+                gap: 4px;
+            }
+
+            .menu-toggle span {
+                width: 20px;
+                height: 2.5px;
+            }
+
+            .fixed-line-cta {
+                width: 100px;
+                height: 100px;
+                bottom: 10px;
+                left: 10px;
+                font-size: 0.8rem;
+                padding-bottom: 12px;
+            }
+
+            .fixed-line-cta .badge {
+                font-size: 0.75rem;
+                top: 12px;
+            }
+
+            .fixed-line-cta .text {
+                font-size: 0.75rem;
+                line-height: 1.3;
+            }
+
+            .fixed-line-cta .arrow::before {
+                font-size: 1.5rem;
+            }
+
+            .step-card {
+                padding: 0.75rem;
+                border-radius: 6px;
+            }
+
+            .step-header {
+                gap: 0.5rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .step-number {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+
+            .step-title {
+                font-size: 0.95rem;
+                line-height: 1.5;
+            }
+
+            .step-description {
+                font-size: 0.875rem;
+                line-height: 1.8;
+            }
+
+            .content-box {
+                padding: 0.75rem;
+                margin: 0.75rem 0;
+                border-left: 3px solid var(--color-accent);
+            }
+
+            .content-box-title {
+                font-size: 0.95rem;
+                margin-bottom: 0.5rem;
+                line-height: 1.6;
+            }
+
+            .problem-list li,
+            .solution-list li {
+                padding-left: 1.25rem;
+                margin-bottom: 0.75rem;
+                font-size: 0.875rem;
+                line-height: 1.9;
+                word-break: break-word;
+            }
+
+            .cta-button {
+                padding: 0.75rem 1.5rem;
+                font-size: 0.95rem;
+                width: 100%;
+                line-height: 1.5;
+            }
+
+            img[style*="width: 120px"] {
+                width: 90px !important;
+                height: 90px !important;
+            }
+
+            .toc-title {
+                font-size: 1rem;
+                margin-bottom: var(--spacing-sm);
+                line-height: 1.6;
+            }
+
+            .toc-link {
+                padding: 0.5rem 0.625rem;
+                font-size: 0.875rem;
+                line-height: 1.7;
+            }
+
+            .toc-child {
+                padding-left: 1.25rem;
+                font-size: 0.8125rem;
+                line-height: 1.7;
+            }
+
+            section {
+                margin-bottom: var(--spacing-md);
+            }
         }
     </style>
 </head>
@@ -613,17 +943,17 @@
     <nav class="toc-menu" id="tocMenu">
         <div class="toc-title">目次</div>
         <ul class="toc-list">
-            <li class="toc-item"><a href="#home" class="toc-link">HOME</a></li>
-            <li class="toc-item"><a href="#ai-tools" class="toc-link">AIツール入門</a></li>
+            <li class="toc-item"><a href="#home" class="toc-link">はじめに</a></li>
+            <li class="toc-item"><a href="#ai-tools" class="toc-link">AI入門</a></li>
             <li class="toc-item"><a href="#chatgpt" class="toc-link">ChatGPT</a></li>
             <li class="toc-item"><a href="#gemini" class="toc-link">Gemini</a></li>
             <li class="toc-item"><a href="#claude" class="toc-link">Claude</a></li>
             <li class="toc-item"><a href="#efficiency" class="toc-link">時短・仕事効率</a></li>
             <li class="toc-item toc-item-parent">
-                <a href="#side-job" class="toc-link toc-parent">稼げるAI副業 <span class="arrow">▼</span></a>
+                <a href="#ai-insta" class="toc-link toc-parent">AI×インスタ運用 <span class="arrow">▼</span></a>
                 <ul class="toc-sublist">
                     <li class="toc-subitem"><a href="#ai-writing" class="toc-link toc-child">AI×ライティング</a></li>
-                    <li class="toc-subitem"><a href="#ai-sns" class="toc-link toc-child">AI×SNS</a></li>
+                    <li class="toc-subitem"><a href="#ai-insta" class="toc-link toc-child">AI×インスタ運用</a></li>
                 </ul>
             </li>
         </ul>
@@ -634,33 +964,97 @@
         <main class="main-content">
             <!-- Page Header -->
             <header class="page-header">
-                <h1 class="page-title">AIツール活用マニュアル</h1>
-                <p class="page-subtitle">ChatGPT、Gemini、Claudeを使いこなして、仕事を効率化し、副業で収入を得る。AIツール初心者から実践まで、段階的に学べる完全ガイドです。</p>
+                <h1 class="page-title">AI活用マニュアル</h1>
+                <p class="page-subtitle">AIを基礎から学ぶ完全ガイド。ChatGPT・Gemini・Claudeで、1時間の作業を10分に短縮する方法が身につきます。</p>
             </header>
 
-            <!-- HOME -->
+            <!-- 実績 -->
+            <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; padding: 2rem; background-color: #f8fafc; border-radius: 12px; flex-wrap: wrap;">
+                <!-- 実績テキスト -->
+                <div style="flex: 1; min-width: 250px;">
+                    <p style="font-size: 1.5rem; font-weight: 700; color: #1e3a8a; margin-bottom: 1rem;">
+                        会社員時代副業で月7桁達成！
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 0.75rem; font-size: 1rem; color: #0f172a;">
+                        <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                            <span style="font-size: 1.25rem; flex-shrink: 0;">■</span>
+                            <span>法人13社に対してAI研修</span>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                            <span style="font-size: 1.25rem; flex-shrink: 0;">■</span>
+                            <span>今すぐ使えるAI生きたノウハウ発信中</span>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                            <span style="font-size: 1.25rem; flex-shrink: 0;">■</span>
+                            <span>AIセミナー参加数100名超</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- プロフィール画像 -->
+                <div style="flex-shrink: 0;">
+                    <img src="./profile-image.png" alt="プロフィール" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid #1e3a8a;">
+                </div>
+            </div>
+
+            <!-- はじめに -->
             <section id="home">
-                <h2>HOME</h2>
+                <h2>はじめに</h2>
+                
+                <h3>【こんな悩みありませんか？】</h3>
+                <ul class="problem-list">
+                    <li>毎日残業続きで、家族との時間が十分に取れない</li>
+                    <li>もっと効率よく働きたいが、やり方がわからない</li>
+                    <li>大量の作業に追われて、副業をする体力が残っていない</li>
+                </ul>
+
                 <p class="section-intro">
-                    このサイトは、AIを活用して仕事を効率化し、副業で収入を得たい会社員のための実践的なガイドです。ChatGPT、Gemini、Claudeなどの主要AIツールの使い方から、ライティングやSNS運用での活用方法まで、具体的なノウハウを解説します。
+                    AIを使えば解決できるとわかってはいるものの、様々なAIが出過ぎていて、「何を使えばいいの？」と迷いますよね。
                 </p>
+
+                <p class="section-intro">
+                    安心してください。<br>
+                    このマニュアルでは、これだけ使っていれば十分なChatGPT・Gemini・Claudeの3つに絞って解説します。AI初心者でも今日から使えるように、基礎から実践まで丁寧に説明しています。
+                </p>
+
                 <div class="content-box">
-                    <p class="content-box-title">このサイトで学べること</p>
-                    <p>AI初心者でも理解できる基礎知識から、実際に収入を得るための実践テクニックまで、段階的に学べる構成になっています。まずは目次から興味のある項目を選んで読み進めてください。</p>
+                    <p class="content-box-title">このAI活用マニュアルを読めば</p>
+                    <ul class="solution-list">
+                        <li>家族との大事な時間をしっかり取れるようになり</li>
+                        <li>浮いた時間で副業を始めることもできるようになり</li>
+                        <li>業務効率化で身につけたAIスキルを活かせば月10万円以上稼ぐことが可能になります</li>
+                    </ul>
+                </div>
+
+                <p class="section-intro">
+                    実際、私は今回お伝えするAIスキルで会社員時代に副業で月7桁を達成しました。<br>
+                    AIを使った活用マニュアルを読んで、皆様にとっての理想を手に入れましょう！
+                </p>
+
+                <div class="content-box">
+                    <p class="content-box-title">今回学べることは以下の内容になります</p>
+                    <ul class="solution-list">
+                        <li>AIの使い方（ChatGPT、Gemini、Claude）</li>
+                        <li>AIを使った業務効率化</li>
+                        <li>稼げるAI副業</li>
+                    </ul>
+                    <p style="margin-top: 1rem; font-size: 0.9375rem; color: #64748b;">
+                        ※ 知りたい項目をすぐに読みたい方は、右上の目次（≡）から選択してください。
+                    </p>
                 </div>
             </section>
 
-            <!-- AIツール入門 -->
+            <!-- AI入門 -->
             <section id="ai-tools">
-                <h2>AIツール入門</h2>
+                <h2>AI入門</h2>
                 <p class="section-intro">
-                    AIツールを使ったことがない方でも安心して始められるよう、基本的な概念から丁寧に解説します。
+                    AIを使ったことがない方でも安心して始められるよう、基本的な概念から丁寧に解説します。
                 </p>
 
-                <h3>AIツールとは？</h3>
-                <p>AIツールとは、人工知能を活用して文章の生成、翻訳、要約、プログラミング、画像生成などを行えるサービスです。近年、ChatGPT、Gemini、Claudeなどが登場し、誰でも簡単に高度なAI機能を使えるようになりました。</p>
+                <h3>AIとは？</h3>
+                <p>AIとは、人工知能を活用して文章の生成、翻訳、要約、プログラミング、画像生成などを行えるサービスです。近年、ChatGPT、Gemini、Claudeなどが登場し、誰でも簡単に高度なAI機能を使えるようになりました。</p>
 
-                <h3>AIツールでできること</h3>
+                <h3>AIでできること</h3>
                 <ul class="solution-list">
                     <li>文章の作成・編集・要約</li>
                     <li>アイデア出しやブレインストーミング</li>
@@ -671,7 +1065,7 @@
                 </ul>
 
                 <div class="content-box">
-                    <p class="content-box-title">初心者が最初に使うべきAIツール</p>
+                    <p class="content-box-title">初心者が最初に使うべきAI</p>
                     <p>まずはChatGPTから始めるのがおすすめです。無料版でも十分な機能があり、操作も簡単です。慣れてきたらGeminiやClaudeも試してみて、自分に合ったツールを見つけましょう。</p>
                 </div>
             </section>
@@ -758,7 +1152,7 @@
             <section id="claude">
                 <h2>Claude</h2>
                 <p class="section-intro">
-                    Anthropic社が開発したClaudeは、長文の処理能力と正確性に優れたAIツールです。ビジネス文書の作成や複雑な質問への回答に強みがあります。
+                    Anthropic社が開発したClaudeは、長文の処理能力と正確性に優れたAIです。ビジネス文書の作成や複雑な質問への回答に強みがあります。
                 </p>
 
                 <h3>Claudeの特徴</h3>
@@ -773,7 +1167,7 @@
                 <p>契約書やレポートの要約、長文記事の執筆、複雑なデータ分析など、精度が求められる業務に向いています。また、PDFファイルをアップロードして内容を分析させることもできます。</p>
 
                 <div class="content-box">
-                    <p class="content-box-title">3つのAIツールの使い分け</p>
+                    <p class="content-box-title">3つのAIの使い分け</p>
                     <p><strong>ChatGPT：</strong>汎用性が高く、アイデア出しや雑談に。<strong>Gemini：</strong>最新情報の調査やGoogle連携作業に。<strong>Claude：</strong>長文処理やビジネス文書作成に。用途に応じて使い分けるのがおすすめです。</p>
                 </div>
             </section>
@@ -782,7 +1176,7 @@
             <section id="efficiency">
                 <h2>時短・仕事効率</h2>
                 <p class="section-intro">
-                    AIツールを活用すれば、日常業務を劇的に効率化できます。ここでは具体的な時短テクニックを紹介します。
+                    AIを活用すれば、日常業務を劇的に効率化できます。ここでは具体的な時短テクニックを紹介します。
                 </p>
 
                 <h3>メール作成の時短</h3>
@@ -807,9 +1201,9 @@
 
             <!-- AI副業 -->
             <section id="side-job">
-                <h2>AI副業</h2>
+                <h2>現実的に月10万円稼げるAI副業</h2>
                 <p class="section-intro">
-                    AIツールを使えば、未経験からでも副業を始めやすくなりました。ここではAIを活用した副業の具体例を紹介します。
+                    AIを使えば、未経験からでも副業を始めやすくなりました。ここではAIを活用した副業の具体例を紹介します。
                 </p>
 
                 <h3>AIを使った副業の種類</h3>
@@ -817,28 +1211,116 @@
                     <div class="step-card">
                         <h4>AIライティング</h4>
                         <p class="step-description">
-                            ブログ記事、商品説明文、SNS投稿などをAIで下書きし、人間が編集・仕上げを行います。クラウドソーシングで1記事2,000〜5,000円の案件が多数あります。
+                            ブログ記事、商品説明文、インスタ投稿などをAIで下書きし、人間が編集・仕上げを行います。クラウドソーシングで1記事2,000〜5,000円の案件が多数あります。
                         </p>
                     </div>
 
                     <div class="step-card">
                         <h4>AI画像生成</h4>
                         <p class="step-description">
-                            MidjourneyやDALL-Eなどで画像を生成し、SNS用素材やブログのアイキャッチ画像として販売します。ココナラなどで1件500〜3,000円で受注可能です。
+                            MidjourneyやDALL-Eなどで画像を生成し、インスタ用素材やブログのアイキャッチ画像として販売します。ココナラなどで1件500〜3,000円で受注可能です。
                         </p>
                     </div>
 
                     <div class="step-card">
-                        <h4>AIコンサルティング</h4>
+                        <h4>AIコンサル</h4>
                         <p class="step-description">
-                            中小企業や個人事業主に対して、AIツールの導入支援や業務効率化のアドバイスを行います。1時間5,000〜10,000円の相談料が一般的です。
+                            中小企業や個人事業主に対して、AIの導入支援や業務効率化のアドバイスを行います。1時間5,000〜10,000円の相談料が一般的です。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <h4>AIインスタ運用</h4>
+                        <p class="step-description">
+                            AIで投稿文やハッシュタグを生成し、飲食店や美容サロンなどのインスタ運用を代行します。月額1〜3万円で複数クライアントを獲得可能です。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <h4>AI動画生成</h4>
+                        <p class="step-description">
+                            AIで音声やテキストから動画を生成し、YouTube用コンテンツやインスタ素材として販売します。1件3,000〜10,000円の案件もあり、今後需要が急増する分野です。
                         </p>
                     </div>
                 </div>
 
-                <h3>AI副業で稼ぐための3ステップ</h3>
+                <h3>AI副業で稼げるものと稼げないもの</h3>
+                
+                <div style="margin: var(--spacing-md) 0;">
+                    <h4 style="color: #16a34a; margin-bottom: var(--spacing-md); font-size: 1.25rem;">✓ 稼げるAI副業</h4>
+                    
+                    <div class="step-cards">
+                        <div class="step-card" style="border-left: 4px solid #16a34a;">
+                            <h4 style="color: #16a34a;">AIライティング</h4>
+                            <p class="step-description">
+                                ブログ記事、商品説明文、インスタ投稿などをAIで下書きし、人間が編集・仕上げを行います。クラウドソーシングで1記事2,000〜5,000円の案件が多数あります。
+                            </p>
+                            <div style="background-color: #f0fdf4; border-radius: 6px; padding: var(--spacing-sm); margin-top: var(--spacing-sm);">
+                                <p style="font-weight: 700; color: #16a34a; margin-bottom: 0.5rem;">稼げる理由：</p>
+                                <p style="color: #0f172a; margin: 0;">需要が高く、案件数が豊富。クライアントは質の高い記事を求めているため、人間による編集で差別化できます。1日2〜3記事で月3〜5万円の収入が見込めます。</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card" style="border-left: 4px solid #16a34a;">
+                            <h4 style="color: #16a34a;">AIインスタ運用</h4>
+                            <p class="step-description">
+                                AIで投稿文やハッシュタグを生成し、飲食店や美容サロンなどのインスタ運用を代行します。月額1〜3万円で複数クライアントを獲得可能です。
+                            </p>
+                            <div style="background-color: #f0fdf4; border-radius: 6px; padding: var(--spacing-sm); margin-top: var(--spacing-sm);">
+                                <p style="font-weight: 700; color: #16a34a; margin-bottom: 0.5rem;">稼げる理由：</p>
+                                <p style="color: #0f172a; margin: 0;">小規模事業者はインスタ運用に時間を割けず、代行ニーズが高い。月額制で安定収入が得られ、3〜5クライアントを獲得すれば月10万円以上可能です。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin: var(--spacing-md) 0;">
+                    <h4 style="color: #dc2626; margin-bottom: var(--spacing-md); font-size: 1.25rem;">✗ 稼げないAI副業</h4>
+                    
+                    <div class="step-cards">
+                        <div class="step-card" style="border-left: 4px solid #dc2626;">
+                            <h4 style="color: #dc2626;">AI画像生成</h4>
+                            <p class="step-description">
+                                MidjourneyやDALL-Eなどで画像を生成し、インスタ用素材やブログのアイキャッチ画像として販売します。ココナラなどで1件500〜3,000円で受注可能です。
+                            </p>
+                            <div style="background-color: #fef2f2; border-radius: 6px; padding: var(--spacing-sm); margin-top: var(--spacing-sm);">
+                                <p style="font-weight: 700; color: #dc2626; margin-bottom: 0.5rem;">稼げない理由：</p>
+                                <p style="color: #0f172a; margin: 0;">供給が過多で単価が低い。1件500〜1,000円程度では、月10万円に到達するまでに膨大な案件数が必要。市場競争が激しく、差別化が難しい。</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card" style="border-left: 4px solid #dc2626;">
+                            <h4 style="color: #dc2626;">AIコンサル</h4>
+                            <p class="step-description">
+                                中小企業や個人事業主に対して、AIの導入支援や業務効率化のアドバイスを行います。1時間5,000〜10,000円の相談料が一般的です。
+                            </p>
+                            <div style="background-color: #fef2f2; border-radius: 6px; padding: var(--spacing-sm); margin-top: var(--spacing-sm);">
+                                <p style="font-weight: 700; color: #dc2626; margin-bottom: 0.5rem;">稼げない理由：</p>
+                                <p style="color: #0f172a; margin: 0;">実績や信頼が必要で、未経験からの参入が困難。クライアント獲得に時間がかかり、月10万円を稼ぐには20時間以上の営業・コンサルが必要。ハードルが高い。</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card" style="border-left: 4px solid #dc2626;">
+                            <h4 style="color: #dc2626;">AI動画生成</h4>
+                            <p class="step-description">
+                                AIで音声やテキストから動画を生成し、YouTube用コンテンツやインスタ素材として販売します。1件3,000〜10,000円の案件もあり、今後需要が急増する分野です。
+                            </p>
+                            <div style="background-color: #fef2f2; border-radius: 6px; padding: var(--spacing-sm); margin-top: var(--spacing-sm);">
+                                <p style="font-weight: 700; color: #dc2626; margin-bottom: 0.5rem;">稼げない理由：</p>
+                                <p style="color: #0f172a; margin: 0;">現在のAI動画生成技術は精度が低く、人間の動画編集技術に太刀打ちできません。案件を獲得できたとしても、品質の低さから1動画100円程度の単価になってしまうのが現実です。月10万円を稼ぐには1,000本以上の動画が必要になり、実務的ではありません。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <p class="content-box-title">月10万円を現実的に達成するために</p>
+                    <p>AIライティングとAIインスタ運用に絞って専門性を高めることが重要です。この2つは需要が高く、初心者でも3ヶ月で月10万円を達成できます。他の副業は「将来の可能性」として学びつつ、まずはこの2つで基盤を作るのが現実的です。</p>
+                </div>
+
+                <h3 style="margin-top: var(--spacing-lg);">AI副業で稼ぐための3ステップ</h3>
                 <ul class="solution-list">
-                    <li><strong>STEP1：</strong>AIツールを使いこなす（1〜2週間の練習）</li>
+                    <li><strong>STEP1：</strong>AIを使いこなす（1〜2週間の練習）</li>
                     <li><strong>STEP2：</strong>クラウドソーシングで小さな案件を受注（単価1,000〜2,000円）</li>
                     <li><strong>STEP3：</strong>実績を積んで単価を上げる（3ヶ月で月3〜5万円を目指す）</li>
                 </ul>
@@ -891,26 +1373,26 @@
 
                 <h3>高品質な記事を書くコツ</h3>
                 <ul class="solution-list">
-                    <li>複数のAIツールを使って比較する</li>
+                    <li>複数のAIを使って比較する</li>
                     <li>具体例や数字を追加して説得力を高める</li>
                     <li>自分の経験や意見を盛り込む</li>
                     <li>読者が知りたいことを先回りして書く</li>
                 </ul>
 
                 <div class="content-box">
-                    <p class="content-box-title">AIライティングで月3万円稼ぐ現実的なプラン</p>
-                    <p>1記事2,000円の案件を月15件受注すれば、月3万円になります。1記事あたり1〜2時間で完成させられれば、週5〜6時間の作業で達成可能です。</p>
+                    <p class="content-box-title">AIライティングで月10万円稼ぐ現実的なプラン</p>
+                    <p>1記事5,000円の案件を1ヶ月に20本執筆すれば、月10万円の収入が実現できます。AIで効率化すれば、5,000文字の記事は1記事あたり1時間で完成させることができます。つまり、1ヶ月の作業時間は20時間。平日に毎日1時間取り組むだけで、土日はしっかり休みながら、副業として月10万円を稼ぐことが可能です。</p>
                 </div>
             </section>
 
-            <!-- AI×SNS -->
-            <section id="ai-sns">
-                <h2>AI×SNS</h2>
+            <!-- AI×インスタ運用 -->
+            <section id="ai-insta">
+                <h2>AI×インスタ運用</h2>
                 <p class="section-intro">
-                    AIを使えば、SNSの投稿作成や運用戦略の立案が効率化できます。個人のSNS運用はもちろん、企業のSNS運用代行という副業にも活用できます。
+                    AIを使えば、インスタの投稿作成や運用戦略の立案が効率化できます。個人のインスタ運用はもちろん、企業のインスタ運用代行という副業にも活用できます。
                 </p>
 
-                <h3>AIでできるSNS運用サポート</h3>
+                <h3>AIでできるインスタ運用サポート</h3>
                 <ul class="solution-list">
                     <li>投稿文の下書き作成</li>
                     <li>ハッシュタグの提案</li>
@@ -919,40 +1401,56 @@
                     <li>トレンド分析とコンテンツアイデア出し</li>
                 </ul>
 
-                <h3>AIを使ったInstagram投稿の作り方</h3>
+                <h3>AIを使ったインスタ投稿の作り方</h3>
                 <div class="step-cards">
                     <div class="step-card">
                         <h4>投稿文の生成</h4>
                         <p class="step-description">
-                            「カフェの新作ケーキを紹介するInstagram投稿を、絵文字を使って親しみやすく書いて」のように指示します。100〜150文字程度に調整しましょう。
+                            「カフェの新作ケーキを紹介するインスタ投稿を、絵文字を使って親しみやすく書いて」のように指示します。100〜150文字程度に調整しましょう。
                         </p>
                     </div>
 
                     <div class="step-card">
-                        <h4>ハッシュタグの提案</h4>
+                        <h4>リサーチ</h4>
                         <p class="step-description">
-                            「上記の投稿に適したハッシュタグを20個提案して」と追加で指示すれば、関連性の高いハッシュタグが得られます。
+                            クライアントの業界トレンドや競合アカウントの分析をAIに依頼し、投稿戦略を立案します。「カフェ業界の2025年トレンドは？」「競合店との差別化ポイントは？」などの質問で、戦略的なコンテンツ企画ができます。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <h4>フィード投稿の生成</h4>
+                        <p class="step-description">
+                            文章だけでなく、投稿全体の構成案（キャッチコピー、本文、CTA）をAIで生成します。クライアントの商品やサービスをより魅力的に見せるフルパッケージの投稿が短時間で完成します。
+                        </p>
+                    </div>
+
+                    <div class="step-card">
+                        <h4>リール動画</h4>
+                        <p class="step-description">
+                            リール動画はCanvaを使えば、テンプレートと素材で簡単に作成できます。AIで生成した構成案をもとに、Canvaで動画化するだけで、プロレベルのコンテンツが完成します。
                         </p>
                     </div>
                 </div>
 
-                <h3>SNS運用代行の副業について</h3>
-                <p>飲食店や美容サロンなどの小規模事業者は、SNS運用に時間を割けないことが多く、代行ニーズがあります。月額1〜3万円で週2〜3回の投稿代行を請け負えば、複数クライアントで月10万円以上の収入も可能です。</p>
+                <h3>インスタ運用代行の副業について</h3>
+                <p>飲食店や美容サロンなどの小規模事業者は、インスタ運用に時間を割けないことが多く、代行ニーズがあります。月額1〜3万円で週2〜3回の投稿代行を請け負えば、複数クライアントで月10万円以上の収入も可能です。</p>
 
                 <div class="content-box">
-                    <p class="content-box-title">SNS運用代行を始めるステップ</p>
-                    <p>まずは自分のアカウントでAIを使った投稿を練習し、実績を作ります。その後、知人の店舗や地元企業に無料〜低価格で提案し、実績を積み上げていくのが現実的なルートです。</p>
+                    <p class="content-box-title">インスタ運用代行を始めるステップ</p>
+                    <p>まずは自分のアカウントでAIを使った投稿を練習し、実績を作ります。その後、クラウドワークスやランサーズなどのクラウドソーシングサイトに多くのインスタ運用代行案件があるため、そこに応募して案件を獲得するのが現実的なルートです。実績を積めば単価も上がり、複数クライアントの獲得へつながります。</p>
                 </div>
             </section>
 
             <!-- CTA Section -->
-            <section class="cta-section">
-                <h3 class="cta-title">副業診断会のご案内</h3>
-                <p class="cta-description">
-                    このマニュアルを読んでも、まだ「自分に合う副業が分からない」という方は、無料の副業診断会にご参加ください。<br>
-                    30分ほどの対話を通じて、あなたに合った副業の選択肢を一緒に整理します。
+            <section style="margin-top: var(--spacing-xl);">
+                <h2>ここまでマニュアルを読んでどうでしたか？</h2>
+                <p class="section-intro" style="color: var(--color-base-text); font-weight: 600;">
+                    AIを使って稼ぐ方法はわかったけど、結局どちらが「自分に合う副業か分からない」という方もいるでしょう。<br>
+                    そんな方は、無料の副業診断会にご参加ください。あなたに合った副業の選択肢を一緒に整理します。
                 </p>
-                <a href="#line" class="cta-button">LINEで無料診断に申し込む</a>
+                <div style="text-align: center; margin-top: var(--spacing-lg);">
+                    <a href="#line" class="cta-button">LINEで無料診断に申し込む</a>
+                </div>
             </section>
         </main>
     </div>
